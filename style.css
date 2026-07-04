@@ -1,0 +1,696 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root{
+  --green:#66a83f;
+  --lime:#b7ff73;
+  --dark:#04272d;
+  --teal:#07515a;
+  --aqua:#76f1d6;
+  --cream:#f3f8ee;
+  --white:#ffffff;
+  --grey:#6f7d80;
+  --shadow:0 28px 80px rgba(4,39,45,.18);
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Manrope', Arial, Helvetica, sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  line-height:1.6;
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+h1,h2,h3{
+  font-family:'Space Grotesk', Arial, Helvetica, sans-serif;
+}
+
+.navbar{
+  height:96px;
+  padding:0 7vw;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(18px);
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 10px 35px rgba(0,0,0,.08);
+}
+
+.brand img{
+  height:74px;
+  object-fit:contain;
+}
+
+nav{
+  display:flex;
+  gap:26px;
+}
+
+nav a{
+  color:var(--dark);
+  text-decoration:none;
+  font-weight:800;
+  letter-spacing:.02em;
+  transition:.25s;
+}
+
+nav a:hover{
+  color:var(--green);
+}
+
+.hero{
+  min-height:calc(100vh - 96px);
+  padding:8vw 7vw;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  background:
+    linear-gradient(115deg, rgba(4,39,45,.94), rgba(7,81,90,.76), rgba(102,168,63,.25)),
+    url("img/agritech.png");
+  background-size:cover;
+  background-position:center;
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  width:620px;
+  height:620px;
+  right:-180px;
+  bottom:-190px;
+  background:radial-gradient(circle, rgba(118,241,214,.30), transparent 68%);
+  border-radius:50%;
+}
+
+.hero-content{
+  max-width:800px;
+  position:relative;
+  z-index:2;
+}
+
+.label{
+  display:inline-block;
+  padding:11px 18px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.14);
+  color:white;
+  font-size:.88rem;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:24px;
+}
+
+.label.dark{
+  color:var(--dark);
+  border-color:rgba(4,39,45,.15);
+  background:rgba(255,255,255,.82);
+}
+
+.hero h1{
+  font-size:clamp(3.2rem, 6.7vw, 7.2rem);
+  line-height:.88;
+  letter-spacing:-.075em;
+  margin-bottom:28px;
+}
+
+.subtitle{
+  max-width:720px;
+  font-size:clamp(1.1rem, 1.5vw, 1.4rem);
+  color:rgba(255,255,255,.86);
+  margin-bottom:34px;
+}
+
+.buttons,
+.download-actions{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.hero .buttons{
+  justify-content:flex-start;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px 28px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:900;
+  transition:.25s;
+}
+
+.btn.primary{
+  background:linear-gradient(135deg, var(--green), #a8db58);
+  color:white;
+  box-shadow:0 18px 42px rgba(102,168,63,.35);
+}
+
+.btn.secondary{
+  color:white;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);
+}
+
+.btn.outline{
+  color:var(--dark);
+  border:1px solid rgba(4,39,45,.20);
+  background:white;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.hero-glass{
+  width:310px;
+  padding:30px;
+  position:relative;
+  z-index:2;
+  border-radius:30px;
+  background:rgba(255,255,255,.13);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.34);
+  box-shadow:var(--shadow);
+}
+
+.hero-glass span{
+  color:var(--aqua);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.hero-glass strong{
+  display:block;
+  font-size:5rem;
+  color:var(--lime);
+  line-height:1;
+  margin:16px 0 10px;
+}
+
+.section{
+  padding:100px 7vw;
+}
+
+.title{
+  margin-bottom:48px;
+}
+
+.title h2{
+  margin-top:8px;
+  font-size:clamp(2.4rem, 4.5vw, 5rem);
+  line-height:.95;
+  color:var(--dark);
+  letter-spacing:-.06em;
+}
+
+.title.light h2{
+  color:white;
+}
+
+.section-intro{
+  max-width:920px;
+  color:var(--grey);
+  font-size:1.15rem;
+  margin-top:20px;
+}
+
+.light-text{
+  color:rgba(255,255,255,.75);
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:52px;
+  align-items:center;
+}
+
+.about-image img{
+  border-radius:36px;
+  box-shadow:var(--shadow);
+}
+
+.about-text{
+  background:white;
+  border-radius:36px;
+  padding:46px;
+  box-shadow:var(--shadow);
+}
+
+.about-text h3{
+  font-size:2rem;
+  color:var(--teal);
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.about-text p + p{
+  margin-top:18px;
+}
+
+.journey,
+.results,
+.impact-areas{
+  background:
+    radial-gradient(circle at 90% 10%, rgba(118,241,214,.18), transparent 34%),
+    linear-gradient(135deg, var(--dark), var(--teal));
+  color:white;
+}
+
+.history-timeline{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.history-timeline article{
+  min-height:335px;
+  padding:32px;
+  border-radius:30px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(14px);
+  position:relative;
+  transition:.28s;
+}
+
+.history-timeline article:hover{
+  transform:translateY(-8px);
+  background:rgba(255,255,255,.14);
+}
+
+.history-timeline article::before{
+  content:"";
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--lime);
+  position:absolute;
+  top:-9px;
+  left:32px;
+  box-shadow:0 0 0 8px rgba(183,255,115,.14);
+}
+
+.history-timeline span,
+.impact-grid span{
+  color:var(--aqua);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+
+.history-timeline h3{
+  margin:16px 0 12px;
+  font-size:1.35rem;
+  line-height:1.15;
+}
+
+.history-timeline p{
+  color:rgba(255,255,255,.76);
+  line-height:1.7;
+}
+
+.change-flow{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+
+.change-flow article{
+  background:white;
+  border-radius:30px;
+  padding:34px;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+
+.change-flow article:not(:last-child)::after{
+  content:"→";
+  position:absolute;
+  right:-20px;
+  top:45%;
+  font-size:2rem;
+  color:var(--green);
+  font-weight:900;
+}
+
+.change-flow strong{
+  color:var(--green);
+  font-size:1.1rem;
+}
+
+.change-flow h3{
+  color:var(--teal);
+  font-size:1.6rem;
+  margin:12px 0;
+}
+
+.change-flow p{
+  color:var(--grey);
+}
+
+.flower{
+  min-height:620px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+
+.center{
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  background:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:var(--shadow);
+  z-index:3;
+}
+
+.center img{
+  width:95px;
+  height:95px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+
+.center p{
+  color:var(--green);
+  font-weight:900;
+  font-size:1.6rem;
+}
+
+.petal{
+  width:280px;
+  min-height:190px;
+  padding:28px;
+  position:absolute;
+  border-radius:34px;
+  background:white;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(4,39,45,.08);
+  transition:.3s;
+}
+
+.petal:hover{
+  transform:translateY(-8px) scale(1.02);
+}
+
+.petal h3{
+  color:var(--teal);
+  font-size:1.35rem;
+  margin-bottom:12px;
+}
+
+.petal p{
+  color:var(--grey);
+}
+
+.p1{top:0;left:50%;transform:translateX(-50%);}
+.p2{right:5%;top:170px;}
+.p3{right:17%;bottom:0;}
+.p4{left:17%;bottom:0;}
+.p5{left:5%;top:170px;}
+
+.impact-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:18px;
+}
+
+.impact-grid article{
+  padding:28px;
+  border-radius:28px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(14px);
+  min-height:310px;
+}
+
+.impact-grid h3{
+  font-size:1.25rem;
+  line-height:1.15;
+  margin:16px 0 14px;
+}
+
+.impact-grid p{
+  color:rgba(255,255,255,.74);
+}
+
+.results-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+  margin-bottom:42px;
+}
+
+.kpi{
+  padding:30px;
+  border-radius:30px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(14px);
+}
+
+.kpi small{
+  color:var(--aqua);
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+.kpi strong{
+  display:block;
+  font-size:2.45rem;
+  margin:12px 0;
+  color:var(--lime);
+}
+
+.kpi p{
+  color:rgba(255,255,255,.74);
+}
+
+.dashboard-image img{
+  border-radius:40px;
+  box-shadow:0 40px 100px rgba(0,0,0,.38);
+  max-height:520px;
+  width:100%;
+  object-fit:cover;
+}
+
+
+.btn.outline.light{
+  color:white;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);
+}
+
+.download-report{
+  min-height:650px;
+  background:
+    linear-gradient(115deg, rgba(4,39,45,.82), rgba(7,81,90,.68), rgba(102,168,63,.30)),
+    url("img/agritech.png");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  position:relative;
+}
+
+.download-report::before{
+  content:"";
+  position:absolute;
+  inset:45px;
+  border-radius:44px;
+  border:1px solid rgba(255,255,255,.18);
+  pointer-events:none;
+}
+
+.download-content{
+  position:relative;
+  z-index:2;
+  max-width:880px;
+}
+
+.report-label{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:999px;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.25);
+  margin-bottom:25px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.download-report h2{
+  font-size:clamp(2.8rem, 6vw, 6rem);
+  line-height:.95;
+  letter-spacing:-.06em;
+  margin-bottom:24px;
+}
+
+.download-report p{
+  font-size:1.2rem;
+  color:rgba(255,255,255,.86);
+  margin-bottom:35px;
+}
+
+footer{
+  padding:42px 7vw;
+  background:var(--dark);
+  color:rgba(255,255,255,.72);
+  display:grid;
+  grid-template-columns:1.5fr .7fr;
+  gap:18px;
+}
+
+footer a{
+  color:var(--aqua);
+}
+
+@media(max-width:1200px){
+  .impact-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .impact-grid article:last-child{
+    grid-column:1/-1;
+  }
+}
+
+@media(max-width:1100px){
+  nav{gap:16px;}
+  .about-grid{grid-template-columns:1fr;}
+  .history-timeline,.results-grid,.change-flow{grid-template-columns:repeat(2,1fr);}
+  .change-flow article::after{display:none;}
+  .hero{flex-direction:column;align-items:flex-start;}
+  .petal{position:static;width:100%;}
+  .flower{display:grid;grid-template-columns:1fr 1fr;gap:22px;min-height:auto;}
+  .center{grid-column:1/-1;margin:auto;}
+}
+
+@media(max-width:720px){
+  .download-report::before{inset:20px;}
+  .navbar{
+    height:auto;
+    padding:18px 5vw;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .brand img{height:62px;}
+
+  nav{
+    width:100%;
+    overflow-x:auto;
+    padding-bottom:8px;
+    gap:20px;
+  }
+
+  nav a{
+    white-space:nowrap;
+  }
+
+  .hero,.section{
+    padding-left:5vw;
+    padding-right:5vw;
+  }
+
+  .hero h1{font-size:3.6rem;}
+  .history-timeline,.results-grid,.flower,.change-flow,.impact-grid{grid-template-columns:1fr;}
+  .about-text,.download-card,.agritech-box{padding:34px;}
+  
+.btn.outline.light{
+  color:white;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);
+}
+
+.download-report{
+  min-height:650px;
+  background:
+    linear-gradient(115deg, rgba(4,39,45,.82), rgba(7,81,90,.68), rgba(102,168,63,.30)),
+    url("img/agritech.png");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  position:relative;
+}
+
+.download-report::before{
+  content:"";
+  position:absolute;
+  inset:45px;
+  border-radius:44px;
+  border:1px solid rgba(255,255,255,.18);
+  pointer-events:none;
+}
+
+.download-content{
+  position:relative;
+  z-index:2;
+  max-width:880px;
+}
+
+.report-label{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:999px;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.25);
+  margin-bottom:25px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.download-report h2{
+  font-size:clamp(2.8rem, 6vw, 6rem);
+  line-height:.95;
+  letter-spacing:-.06em;
+  margin-bottom:24px;
+}
+
+.download-report p{
+  font-size:1.2rem;
+  color:rgba(255,255,255,.86);
+  margin-bottom:35px;
+}
+
+footer{grid-template-columns:1fr;}
+}
